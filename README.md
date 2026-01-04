@@ -8,6 +8,8 @@ LLM（Large Language Model）ツール向けのカスタムコマンド・プロ
 llm-custom-commands/
 ├── claude/           # Claude Code用
 │   └── commands/     # スラッシュコマンド
+├── codex/            # OpenAI Codex CLI用
+│   └── prompts/      # プロンプト
 └── README.md
 ```
 
@@ -19,6 +21,14 @@ llm-custom-commands/
 
 ```bash
 cp -r claude/commands/* ~/.claude/commands/
+```
+
+### Codex CLI
+
+`codex/prompts/`フォルダの内容を`~/.codex/prompts/`にコピーしてください。
+
+```bash
+cp -r codex/prompts/* ~/.codex/prompts/
 ```
 
 ---
@@ -129,9 +139,31 @@ claude /pr_merge
 - `by.Spock` - レビュアーとしてのコメント
 - `by.Scotty` - 実装者としてのコメント・対応
 
-## 要件
+---
 
-- [Claude Code](https://claude.com/claude-code)
+# Codex CLI Prompts
+
+OpenAI Codex CLI用のPRレビューワークフロープロンプト集です。
+
+## プロンプト一覧
+
+| プロンプト | 説明 |
+|-----------|------|
+| `startup_status` | プロジェクト起動時にIssue/PRの進捗状況を把握 |
+| `pr_review` | PRの包括的なコードレビューを実行 |
+| `review_followup` | レビュー指摘への対応（実装者として） |
+| `pr_re_review` | フィードバック適用後の再レビュー |
+| `pr_merge` | PRマージ手順とIssue更新 |
+
+## 署名について
+
+- `by.codex-review` - レビュアーとしてのコメント
+- `by.codex-impl` - 実装者としてのコメント・対応
+
+---
+
+## 共通要件
+
 - [GitHub CLI (gh)](https://cli.github.com/)
 
 ## ライセンス
